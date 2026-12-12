@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Folleto digital interactivo 3D en Three.js sobre divulgación y publicación científica, ecosistema académico de Ingeniería en Ciencias de Datos en la Biblioteca IBERO y anexo de referencias APA 7.ª edición.">
+  <meta name="author" content="Daniel García Medina">
+  <meta name="theme-color" content="#123c38">
+  <title>Divulgación y publicación científica | Folleto 3D — Daniel García Medina</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-mode="3d">
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <header class="topbar" role="banner">
+    <div class="brand-wrap">
+      <span class="brand-badge" aria-hidden="true">F7</span>
+      <div class="brand-text">
+        <span class="brand-title">Divulgación y publicación científica</span>
+        <span class="brand-sub">IBERO · Competencias investigativas · Unidad III · Daniel García Medina</span>
+      </div>
+    </div>
+
+    <div class="mode-tabs" role="tablist" aria-label="Modos de visualización del folleto">
+      <button type="button" class="mode-tab active" role="tab" aria-selected="true" data-mode="3d">Folleto 3D</button>
+      <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="reading">Lectura y recursos</button>
+      <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="annex">Anexo APA 7</button>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" class="btn-top" id="btn-print" title="Imprimir o guardar en PDF">Imprimir / PDF</button>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- ==================== MODO 1: FOLLETO 3D INTERACTIVO (THREE.JS) ==================== -->
+    <section id="view-3d" class="view-3d" aria-label="Folleto interactivo tridimensional en Three.js">
+      <div id="three-stage" class="three-stage" role="application" aria-label="Escena 3D interactiva del folleto de ocho caras"></div>
+
+      <p class="stage-hint" aria-hidden="true">Arrastra para girar · Rueda para acercar · Clic en una cara para enfocar · Teclas ← → o 1–8</p>
+      <div id="hover-badge" class="hover-badge" hidden aria-live="polite"></div>
+
+      <div id="webgl-fallback" class="webgl-fallback" hidden role="alert">
+        Tu navegador no habilitó WebGL para el modo 3D. Se activó automáticamente el modo de <strong>Lectura y recursos</strong> con todo el contenido completo del folleto.
+      </div>
+
+      <!-- Panel lateral de texto ampliado sincronizado con la cara 3D activa -->
+      <aside id="detail-drawer" class="detail-drawer" aria-hidden="true" aria-labelledby="drawer-title">
+        <div class="drawer-head">
+          <div>
+            <p id="drawer-eyebrow" class="drawer-eyebrow"></p>
+            <h2 id="drawer-title"></h2>
+          </div>
+          <button type="button" id="close-drawer" class="drawer-close" aria-label="Cerrar texto ampliado">×</button>
+        </div>
+        <div id="drawer-body" class="drawer-body"></div>
+      </aside>
+
+      <!-- Dock inferior de controles 3D -->
+      <nav class="hud-dock" aria-label="Controles del folleto 3D">
+        <div class="dock-row">
+          <div class="preset-group" role="group" aria-label="Vistas rápidas del folleto">
+            <button type="button" class="preset-btn active" data-preset="cover">Portada plegada</button>
+            <button type="button" class="preset-btn" data-preset="interior">Abrir interior (2–5)</button>
+            <button type="button" class="preset-btn" data-preset="exterior">Girar exterior (6–8 y 1)</button>
+          </div>
+
+          <label class="fold-control" for="fold-slider">
+            <span>Pliegue</span>
+            <input id="fold-slider" type="range" min="0" max="100" value="94" aria-label="Control de ángulo de pliegue del folleto">
+            <output id="fold-value" for="fold-slider">94%</output>
+          </label>
+
+          <button type="button" id="toggle-drawer" class="drawer-toggle-btn" aria-expanded="false" aria-controls="detail-drawer">
+            Leer texto ampliado
+          </button>
+        </div>
+
+        <div class="face-strip-row">
+          <button type="button" id="prev-face" class="arrow-btn" aria-label="Cara anterior">←</button>
+          <div id="face-nav" class="face-nav" role="group" aria-label="Seleccionar cara del folleto"></div>
+          <button type="button" id="next-face" class="arrow-btn" aria-label="Cara siguiente">→</button>
+        </div>
+      </nav>
+    </section>
+
+    <!-- ==================== MODO 2: LECTURA COMPLETA Y VERSIÓN IMPRIMIBLE ==================== -->
+    <section id="view-reading" class="editorial-view" hidden aria-label="Lectura completa del folleto informativo">
+      <div id="reading-container" class="editorial-shell"></div>
+      <footer class="editorial-footer">
+        <div>
+          <strong>Daniel García Medina</strong> · Ingeniería en Ciencias de Datos · Corporación Universitaria Iberoamericana (IBERO)
+        </div>
+        <div>
+          Competencias investigativas · Docente: Gloria Rubio · Unidad III · Actividad 7 ·
+          <a href="https://github.com/danielgarciamedina/folleto-divulgacion-publicacion-cientifica" target="_blank" rel="noopener noreferrer">Repositorio GitHub ↗</a>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== MODO 3: ANEXO EXCLUSIVO REFERENCIAS APA 7 ==================== -->
+    <section id="view-annex" class="editorial-view" hidden aria-label="Anexo de referencias bibliográficas bajo normas APA 7.ª edición">
+      <div id="annex-container" class="editorial-shell"></div>
+    </section>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
